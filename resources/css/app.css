@@ -1,0 +1,144 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===== ការកំណត់រួមសម្រាប់គ្រប់ទំព័រ ===== */
+[x-cloak] { display: none !important; }
+
+/* Design tokens — Option A (Modern Teal). Tailwind ប្រើពណ៌ដដែលនេះតាម indigo-* / slate-* */
+:root {
+    --primary: #0F766E;
+    --primary-hover: #115E59;
+    --primary-soft: #CCFBF1;
+    --background: #F8FAFC;
+    --surface: #FFFFFF;
+    --text-primary: #1E293B;
+    --text-secondary: #64748B;
+    --border: #E2E8F0;
+    --accent: #F59E0B;
+    --success: #16A34A;
+    --danger: #DC2626;
+}
+
+/*
+ * ទុកកន្លែងសម្រាប់ scrollbar ជានិច្ច — ទំព័រវែង (មាន scrollbar) និងទំព័រខ្លី (គ្មាន)
+ * មានទទឹងស្មើគ្នា ដូច្នេះ Navbar មិនកន្ត្រាក់/រំកិលពេលប្តូរទំព័រទេ
+ */
+html { scrollbar-gutter: stable; }
+/* ថ្នាក់រៀន (ពេញអេក្រង់ ទំព័រមិន scroll) មិនត្រូវការកន្លែង scrollbar ទេ */
+html:has(body.h-screen) { scrollbar-gutter: auto; }
+
+@layer utilities {
+    /* លាក់ scrollbar (ឧ. ជួរ category pills) */
+    .scrollbar-none::-webkit-scrollbar { display: none; }
+    .scrollbar-none { scrollbar-width: none; }
+
+    /* Pattern ចំណុច និង grid ស្រាលៗ សម្រាប់ផ្ទៃពណ៌ */
+    .bg-dots { background-image: radial-gradient(rgba(255,255,255,.10) 1px, transparent 1px); background-size: 18px 18px; }
+    .bg-grid { background-image: linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px); background-size: 40px 40px; }
+}
+
+/*
+ * ===== Dark mode (html.dark) =====
+ * View ទាំងអស់សរសេរជា light theme ដោយប្រើ class រួមៗ (bg-white, text-slate-*, ring-slate-*...)
+ * ស្រទាប់នេះបំប្លែង class ទាំងនោះទៅជាពណ៌ dark របស់ Sarona LMS ពេល <html class="dark">។
+ * ផ្ទៃពណ៌ gradient (Hero / Banner) ងងឹតស្រាប់ ដូច្នេះមិនប៉ះពាល់ទេ។
+ */
+html.dark { color-scheme: dark; }
+
+/* ផ្ទៃ */
+.dark body,
+.dark .bg-slate-50,
+.dark .bg-gray-50,
+.dark .bg-gray-100 { background-color: #14181a; }
+.dark .bg-white,
+.dark .bg-white\/90,
+.dark .bg-white\/95 { background-color: #1f262a; }
+/* Top bar (sticky + blur) — ពណ៌ដូច body ប៉ុន្តែថ្លាបន្តិច */
+.dark .bg-slate-50\/90 { background-color: rgba(20, 24, 26, .9); }
+.dark .bg-slate-50\/60,
+.dark .bg-slate-50\/50 { background-color: rgba(43, 52, 56, .45); }
+.dark .bg-slate-100,
+.dark .bg-gray-200 { background-color: #2b3438; }
+.dark .bg-slate-200 { background-color: #3f4b51; }
+.dark .hover\:bg-slate-50:hover,
+.dark .hover\:bg-slate-100:hover,
+.dark .hover\:bg-gray-50:hover,
+.dark .hover\:bg-gray-100:hover,
+.dark .hover\:bg-slate-50\/60:hover,
+.dark .hover\:bg-white:hover { background-color: #2b3438; }
+.dark .hover\:bg-slate-200:hover { background-color: #3f4b51; }
+
+/* អក្សរ */
+.dark .text-slate-900,
+.dark .text-gray-900,
+.dark .text-slate-800,
+.dark .text-gray-800 { color: #eceff1; }
+.dark .text-slate-700,
+.dark .text-gray-700 { color: #c3ccd1; }
+.dark .text-slate-600,
+.dark .text-gray-600,
+.dark .text-slate-500,
+.dark .text-gray-500 { color: #9aa6ac; }
+.dark .text-slate-400,
+.dark .text-gray-400 { color: #6b767c; }
+.dark .hover\:text-slate-900:hover,
+.dark .hover\:text-slate-800:hover { color: #ffffff; }
+
+/* បន្ទាត់ / ring / divide */
+.dark .ring-slate-200,
+.dark .ring-slate-300,
+.dark .ring-gray-200 { --tw-ring-color: #2b3438; }
+.dark .border-slate-100,
+.dark .border-slate-200,
+.dark .border-slate-300,
+.dark .border-gray-100,
+.dark .border-gray-200,
+.dark .border-gray-300 { border-color: #2b3438; }
+.dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]),
+.dark .divide-slate-200 > :not([hidden]) ~ :not([hidden]),
+.dark .divide-gray-100 > :not([hidden]) ~ :not([hidden]) { border-color: #2b3438; }
+.dark .shadow-sm,
+.dark .shadow-lg,
+.dark .shadow-xl { --tw-shadow-color: rgba(0, 0, 0, .4); }
+
+/* ផ្ទៃពណ៌ស្រាល (tag / badge / alert) → ពណ៌ថ្លា */
+.dark .bg-indigo-50,
+.dark .bg-indigo-50\/50,
+.dark .bg-indigo-50\/40,
+.dark .bg-indigo-100 { background-color: rgba(13, 148, 136, .16); }
+.dark .bg-emerald-50,
+.dark .bg-emerald-100 { background-color: rgba(16, 185, 129, .14); }
+.dark .bg-amber-50,
+.dark .bg-amber-100 { background-color: rgba(245, 158, 11, .14); }
+.dark .bg-rose-50,
+.dark .bg-rose-100 { background-color: rgba(244, 63, 94, .14); }
+.dark .bg-sky-50 { background-color: rgba(14, 165, 233, .14); }
+.dark .text-indigo-700,
+.dark .text-indigo-600 { color: #5EEAD4; }
+.dark .text-emerald-700,
+.dark .text-emerald-800 { color: #6EE7B7; }
+.dark .text-amber-700,
+.dark .text-amber-800,
+.dark .text-amber-900 { color: #FCD34D; }
+.dark .text-rose-700,
+.dark .text-rose-800 { color: #FDA4AF; }
+.dark .ring-emerald-200 { --tw-ring-color: rgba(16, 185, 129, .35); }
+.dark .ring-amber-200,
+.dark .ring-amber-300 { --tw-ring-color: rgba(245, 158, 11, .35); }
+.dark .ring-rose-200 { --tw-ring-color: rgba(244, 63, 94, .35); }
+.dark .ring-indigo-200,
+.dark .ring-indigo-100 { --tw-ring-color: rgba(13, 148, 136, .35); }
+
+/* ប្រអប់បញ្ចូល (form) */
+.dark input:not([type=checkbox]):not([type=radio]):not([type=file]),
+.dark select,
+.dark textarea {
+    background-color: #14181a;
+    border-color: #3f4b51;
+    color: #eceff1;
+}
+.dark input::placeholder,
+.dark textarea::placeholder { color: #6b767c; }
+.dark input[type=checkbox] { background-color: #14181a; border-color: #3f4b51; }
+.dark input[type=checkbox]:checked { background-color: #0F766E; }
